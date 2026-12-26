@@ -301,7 +301,7 @@ class Handler(BaseHTTPRequestHandler):
                     "latency_ms": BRIDGE.latency_ms,
                     "rotation": BRIDGE.rotation,
                     "window": [BRIDGE.win_w, BRIDGE.win_h],
-                    "frame_age": round(time.time() - BRIDGE.latest_time, 2),
+                    "frame_age": round(time.time() - BRIDGE.latest_time, 2) if BRIDGE.latest_time else -1,
                 })
         if self.path == "/stream":
             self.send_response(200)
